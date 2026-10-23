@@ -1,0 +1,22 @@
+/*Самостоятельное задание*/
+root@ubserver:~# useradd malygin -m -s /bin/bash
+root@ubserver:~# usermod -aG progers,testers malygin
+
+root@ubserver:~# passwd malygin
+New password: 
+Retype new password: 
+passwd: password updated successfully
+
+root@ubserver:~# su malygin
+malygin@ubserver:/root$ cd ~
+
+malygin@ubserver:~$ mkdir my_folder
+malygin@ubserver:~$ ls -l
+total 4
+drwxrwxr-x 2 malygin malygin 4096 Oct 23 04:32 my_folder
+
+malygin@ubserver:~$ chmod 555 my_folder
+malygin@ubserver:~$ ls -l
+total 4
+dr-xr-xr-x 2 malygin malygin 4096 Oct 23 04:32 my_folder
+/*Конец самостоятельного задания*/

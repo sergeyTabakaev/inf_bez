@@ -1,3 +1,5 @@
+Работа с учётными записями пользователей и группами
+
 1. Просмотр списка пользователей:
     cat /etc/passwd
 2. Просмотр паролей:
@@ -6,10 +8,34 @@
     cat /etc/group
 4. Просмотр паролей групп:
     sudo cat /etc/gshadow
+    Примечание:
+        Просмотр информации обо всех пользователях системы (не толко локальных) и о группах можно выполнить при помощи getent
+            getent passwd
+            getent group
 
 5. Создание пользователя:
     sudo useradd -m -s /bin/bash <user_name>
 6. Изменение настроек учётной записи:
     sudo usermod -L <user_name>
     sudo usermod -U <user_name>
-    sudo usermod -aG <groups> <user_name>
+    sudo usermod -aG <group1[,group2, ...]> <user_name> (Группа должна существовать)
+
+7. Просмотр информации по отдельной учётной записи
+    id <user_name>
+    Пример вывода:
+        student@ubserver:~/malygin_inf_bez$ id user11
+        uid=1002(user11) gid=1002(user11) groups=1002(user11),1000(student),1003(testers),1004(progers),1005(user12)
+
+8. Создание новой группы (только для администратора):
+    groupadd <group_name>
+
+9. Смена пароля учётной записи
+    passwd <user_name>
+    Примечание: текущий пользователь может менять только собственный пароль, а администратор - любой
+
+10. Смена пароля для группы:
+    gpasswd <group_name>
+    Примечание: доступно только для администраторов группы
+
+11 Назначение админа группы:
+    gpasswd -A <user_name> <group_name>
